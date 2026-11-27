@@ -1,0 +1,87 @@
+/* Estilos personalizados Need for Speed / Cyberpunk */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff007f;
+  --neon-purple: #9d00ff;
+  --neon-yellow: #fcee0a;
+  --dark-carbon: #08090d;
+  --panel-bg: rgba(14, 17, 26, 0.85);
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background-color: var(--dark-carbon);
+  color: #e2e8f0;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255, 0, 127, 0.08) 0%, transparent 40%),
+    linear-gradient(rgba(8, 9, 13, 0.95), rgba(8, 9, 13, 0.95)),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.4) 3px);
+  background-size: cover;
+  min-height: 100vh;
+}
+
+.font-race {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Efectos de resplandor neón */
+.neon-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+.neon-glow-pink {
+  text-shadow: 0 0 10px rgba(255, 0, 127, 0.7), 0 0 20px rgba(255, 0, 127, 0.4);
+}
+
+.neon-border-cyan {
+  border-color: #00f0ff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3), inset 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.neon-border-pink {
+  border-color: #ff007f;
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.3), inset 0 0 15px rgba(255, 0, 127, 0.1);
+}
+
+/* Paneles de fibra de carbono / vidrio cibernético */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Líneas de velocidad en animación sutil */
+@keyframes speedLines {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+.speed-bg {
+  background-image: linear-gradient(135deg, rgba(0, 240, 255, 0.03) 25%, transparent 25%),
+                    linear-gradient(225deg, rgba(0, 240, 255, 0.03) 25%, transparent 25%),
+                    linear-gradient(45deg, rgba(0, 240, 255, 0.03) 25%, transparent 25%),
+                    linear-gradient(315deg, rgba(0, 240, 255, 0.03) 25%, transparent 25%);
+  background-position: 10px 0, 10px 0, 0 0, 0 0;
+  background-size: 20px 20px;
+  background-repeat: repeat;
+}
+
+/* Efecto corte angular estilo racing */
+.racing-cut {
+  clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+}
+
+.racing-tab-active {
+  background: linear-gradient(90deg, #00f0ff, #9d00ff);
+  color: #08090d;
+  font-weight: 800;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+}
+
+/* Tacómetro y medidores */
+.tacho-gauge {
+  background: conic-gradient(from 180deg at 50% 50%, #00f0ff 0deg, #9d00ff 180deg, #ff007f 270deg, #222 270deg);
+}

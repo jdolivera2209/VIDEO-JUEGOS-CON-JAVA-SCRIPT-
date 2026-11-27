@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEON VELOCITY: Blacklist Syndicate — 100% Cero Mocks</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#00f0ff',
+              pink: '#ff007f',
+              purple: '#9d00ff',
+              yellow: '#fcee0a',
+              dark: '#08090d',
+              panel: '#0e111a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/css/custom.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>">
+</head>
+<body class="speed-bg flex flex-col min-h-screen text-slate-100 selection:bg-brand-cyan selection:text-black">
+
+  <!-- BARRA SUPERIOR HUD -->
+  <header class="border-b border-slate-800/80 bg-brand-dark/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="GameApp.switchView('view-dashboard')">
+        <div class="w-10 h-10 bg-gradient-to-tr from-brand-cyan via-brand-purple to-brand-pink rounded flex items-center justify-center font-race font-black text-black text-xl shadow-lg shadow-brand-cyan/20">
+          NV
+        </div>
+        <div>
+          <h1 class="font-race font-black text-lg md:text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-pink">
+            NEON VELOCITY
+          </h1>
+          <p class="text-[10px] font-mono text-slate-400 tracking-widest uppercase">
+            BLACKLIST SYNDICATE // PRODUCCIÓN 100%
+          </p>
+        </div>
+      </div>
+
+      <!-- Menú de Navegación del Piloto (visible autenticado) -->
+      <nav id="main-nav" class="hidden md:flex items-center space-x-2">
+        <button data-view="view-dashboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-race font-bold transition border border-transparent hover:border-slate-700 bg-brand-cyan/20 text-brand-cyan border-brand-cyan/40">
+          TERMINAL
+        </button>
+        <button data-view="view-blacklist" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-race font-bold transition border border-transparent hover:border-slate-700 text-slate-300">
+          THE BLACKLIST
+        </button>
+        <button data-view="view-garage" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-race font-bold transition border border-transparent hover:border-slate-700 text-slate-300">
+          EL GARAGE
+        </button>
+        <button data-view="view-leaderboard" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-race font-bold transition border border-transparent hover:border-slate-700 text-slate-300">
+          RANKING
+        </button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <button id="btn-quick-race-top" onclick="GameApp.startQuickRace()" class="hidden md:flex items-center space-x-1.5 px-3 py-1.5 bg-gradient-to-r from-brand-pink to-brand-purple text-white font-race font-bold text-xs rounded-lg shadow-lg shadow-brand-pink/20 hover:opacity-90 transition">
+          <span>GAS RÁPIDO</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </button>
+
+        <a href="/docs" target="_blank" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 rounded border border-slate-700 hidden sm:flex items-center space-x-1 transition">
+          <span>SWAGGER DOCS</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+    <!-- NOTIFICACIONES Y ALERTAS -->
+    <div id="auth-alert" class="hidden w-full max-w-md mx-auto mb-6 p-4 rounded border font-mono text-xs transition-all duration-300 flex items-start space-x-3">
+      <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      <div id="alert-text"></div>
+    </div>
+
+    <!-- PANTALLA 1: AUTENTICACIÓN (LOGIN & REGISTRO) -->
+    <div id="auth-container" class="w-full max-w-md mx-auto">
+      <div class="glass-panel rounded-2xl p-6 md:p-8 border border-brand-cyan/30 shadow-2xl shadow-brand-cyan/10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-cyan via-brand-purple to-brand-pink"></div>
+
+        <div class="text-center mb-6">
+          <span class="inline-block px-3 py-1 rounded-full text-[10px] font-mono tracking-widest bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30 uppercase mb-2">
+            Base de Datos Real SQLite (Cero Mocks)
+          </span>
+          <h2 class="font-race font-bold text-2xl text-white tracking-wide uppercase">
+            Terminal del Piloto
+          </h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Conecta tu ECU para sincronizar tu perfil, saldo y autos en la base de datos real.
+          </p>
+        </div>
+
+        <!-- Pestañas Login / Registro -->
+        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-900/90 rounded-lg mb-6 border border-slate-800">
+          <button id="tab-login" class="racing-tab-active py-2 px-4 rounded text-xs font-race tracking-wider transition">
+            INICIAR SESIÓN
+          </button>
+          <button id="tab-register" class="py-2 px-4 rounded text-xs font-race tracking-wider text-slate-400 hover:text-white transition">
+            NUEVO PILOTO
+          </button>
+        </div>
+
+        <!-- Formulario Login -->
+        <form id="form-login" class="space-y-4">
+          <div>
+            <label class="block text-xs font-mono text-slate-300 uppercase mb-1">Usuario o Correo</label>
+            <input type="text" id="login-username" required placeholder="Ej: test_pilot_1 o piloto@nfs.com"
+              class="w-full bg-slate-900/90 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition font-mono placeholder-slate-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 uppercase mb-1">Contraseña</label>
+            <input type="password" id="login-password" required placeholder="••••••••"
+              class="w-full bg-slate-900/90 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition font-mono placeholder-slate-600">
+          </div>
+
+          <button type="submit" 
+            class="w-full mt-2 py-3 px-6 rounded font-race font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-brand-cyan to-brand-purple text-black hover:opacity-95 shadow-lg shadow-brand-cyan/30 transform hover:-translate-y-0.5 active:translate-y-0 transition">
+            CONECTAR ECU (INGRESAR)
+          </button>
+        </form>
+
+        <!-- Formulario Registro -->
+        <form id="form-register" class="space-y-4 hidden">
+          <div>
+            <label class="block text-xs font-mono text-slate-300 uppercase mb-1">Nombre de Usuario (Login)</label>
+            <input type="text" id="reg-username" required placeholder="Ej: ApexRider"
+              class="w-full bg-slate-900/90 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition font-mono placeholder-slate-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 uppercase mb-1">Alias Callejero (Nombre de Carrera)</label>
+            <input type="text" id="reg-alias" placeholder="Ej: 'Ghost' Ramírez"
+              class="w-full bg-slate-900/90 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition font-mono placeholder-slate-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 uppercase mb-1">Correo Electrónico</label>
+            <input type="email" id="reg-email" required placeholder="piloto@underground.com"
+              class="w-full bg-slate-900/90 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition font-mono placeholder-slate-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 uppercase mb-1">Contraseña (Mínimo 6 caracteres)</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="••••••••"
+              class="w-full bg-slate-900/90 border border-slate-700 rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-brand-pink focus:ring-1 focus:ring-brand-pink transition font-mono placeholder-slate-600">
+          </div>
+
+          <button type="submit" 
+            class="w-full mt-2 py-3 px-6 rounded font-race font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-brand-pink to-brand-purple text-white hover:opacity-95 shadow-lg shadow-brand-pink/30 transform hover:-translate-y-0.5 active:translate-y-0 transition">
+            FIRMAR CONTRATO CON EL SINDICATO
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: DASHBOARD / HUB PRINCIPAL -->
+    <div id="view-dashboard" class="w-full max-w-5xl mx-auto hidden space-y-6">
+      
+      <!-- HEADER DEL PERFIL -->
+      <div class="glass-panel rounded-2xl p-6 border border-brand-cyan/40 shadow-xl shadow-brand-cyan/10 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center space-x-4">
+            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-purple p-0.5 shadow-lg shadow-brand-cyan/30">
+              <div class="w-full h-full bg-slate-950 rounded-xl flex items-center justify-center font-race font-black text-2xl text-brand-cyan">
+                🏎️
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center space-x-2">
+                <h3 id="dash-alias" class="font-race font-black text-2xl text-white">PILOTO</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40">
+                  SINDICATO CALLEJERO
+                </span>
+              </div>
+              <div class="flex items-center space-x-3 text-xs font-mono text-slate-400 mt-1">
+                <span id="dash-username">@usuario</span>
+                <span>•</span>
+                <span id="dash-email">email@sindicato.com</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <button onclick="GameApp.switchView('view-blacklist')" class="px-4 py-2 bg-gradient-to-r from-brand-cyan to-brand-purple text-black font-race font-bold text-xs rounded-lg shadow-lg shadow-brand-cyan/20 hover:opacity-90 transition">
+              VER BLACKLIST
+            </button>
+            <button onclick="GameApp.switchView('view-garage')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-race font-bold text-xs rounded-lg border border-slate-700 transition">
+              IR AL GARAGE
+            </button>
+            <button id="btn-logout" class="px-3 py-2 bg-red-950/40 hover:bg-red-900/60 text-red-400 border border-red-500/40 rounded-lg text-xs font-mono transition">
+              CERRAR SESIÓN
+            </button>
+          </div>
+        </div>
+
+        <!-- STATS DEL PILOTO EN TIEMPO REAL -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 pt-6 border-t border-slate-800">
+          <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+            <span class="text-[10px] font-mono uppercase text-slate-400 block">Efectivo en Cuenta</span>
+            <span id="dash-cash" class="font-race font-black text-2xl text-emerald-400">$5,000</span>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+            <span class="text-[10px] font-mono uppercase text-slate-400 block">Reputación (REP)</span>
+            <span id="dash-rep" class="font-race font-black text-2xl text-brand-purple">0 REP</span>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+            <span class="text-[10px] font-mono uppercase text-slate-400 block">Victorias</span>
+            <span id="dash-races-won" class="font-race font-black text-2xl text-brand-cyan">0</span>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+            <span class="text-[10px] font-mono uppercase text-slate-400 block">Derrotas</span>
+            <span id="dash-races-lost" class="font-race font-black text-2xl text-slate-400">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANNER DE ACCIÓN RÁPIDA -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-panel p-6 rounded-2xl border border-brand-cyan/30 flex flex-col justify-between">
+          <div>
+            <h4 class="font-race font-bold text-lg text-white">🏁 DESAFÍO A LA BLACKLIST</h4>
+            <p class="text-xs text-slate-400 font-mono mt-1">
+              Desafía a los 5 jefes clandestinos. Derrótalos para quedarte con sus autos por Pink Slip y coronarte rey del asfalto.
+            </p>
+          </div>
+          <button onclick="GameApp.switchView('view-blacklist')" class="mt-4 py-2.5 px-4 bg-brand-cyan/20 hover:bg-brand-cyan/30 text-brand-cyan border border-brand-cyan/40 font-race font-bold text-xs rounded-xl transition">
+            ABRIR EXPEDIENTES DE JEFES
+          </button>
+        </div>
+
+        <div class="glass-panel p-6 rounded-2xl border border-brand-pink/30 flex flex-col justify-between">
+          <div>
+            <h4 class="font-race font-bold text-lg text-white">⚡ CARRERA CALLEJERA RÁPIDA</h4>
+            <p class="text-xs text-slate-400 font-mono mt-1">
+              Compite contra tráfico y rivales en el circuito nocturno para acumular dinero en efectivo y aumentar tu reputación (REP).
+            </p>
+          </div>
+          <button onclick="GameApp.startQuickRace()" class="mt-4 py-2.5 px-4 bg-gradient-to-r from-brand-pink to-brand-purple text-white font-race font-bold text-xs rounded-xl shadow-lg shadow-brand-pink/20 hover:opacity-90 transition">
+            INICIAR CARRERA AHORA
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PANTALLA 3: THE BLACKLIST (LOS 5 JEFES) -->
+    <div id="view-blacklist" class="w-full max-w-6xl mx-auto hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-race font-black text-2xl text-white">THE BLACKLIST // LOS 5 RIVALES</h3>
+          <p class="text-xs font-mono text-slate-400">Gana carreras para aumentar tu REP y desbloquear cada rival de la jerarquía.</p>
+        </div>
+        <button onclick="GameApp.startQuickRace()" class="px-4 py-2 bg-gradient-to-r from-brand-pink to-brand-purple text-white font-race font-bold text-xs rounded-xl shadow-lg transition">
+          + GANAR REP EN CARRERA RÁPIDA
+        </button>
+      </div>
+
+      <div id="blacklist-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Renderizado dinámico desde backend/app/api/routes/blacklist.py -->
+      </div>
+    </div>
+
+    <!-- PANTALLA 4: EL GARAGE & TALLER MECÁNICO -->
+    <div id="view-garage" class="w-full max-w-6xl mx-auto hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-race font-black text-2xl text-white">EL GARAGE // TUNING & MECÁNICA</h3>
+          <p class="text-xs font-mono text-slate-400">Mejora las piezas de tu bólido, cambia su estética y adquiere nuevos autos.</p>
+        </div>
+        <button onclick="GameApp.switchView('view-dashboard')" class="px-4 py-2 bg-slate-800 text-slate-300 font-race font-bold text-xs rounded-xl border border-slate-700 transition">
+          VOLVER AL HUB
+        </button>
+      </div>
+
+      <!-- VISOR DEL AUTO ACTIVO Y RENDIMIENTO -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Canvas de Preview y Personalización Visual -->
+        <div class="lg:col-span-7 glass-panel rounded-2xl p-6 border border-brand-cyan/30 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 id="garage-car-name" class="font-race font-black text-2xl text-white">Apex GT-R</h4>
+                <p id="garage-car-category" class="text-xs font-mono text-brand-cyan">Categoría: Tuner</p>
+              </div>
+              <span class="px-3 py-1 bg-brand-cyan/20 text-brand-cyan rounded text-xs font-mono font-bold">AUTO PRINCIPAL</span>
+            </div>
+
+            <!-- Canvas 2D de vista previa -->
+            <div class="my-6 flex justify-center bg-slate-950/80 rounded-xl p-6 border border-slate-800/80">
+              <canvas id="car-preview-canvas" width="340" height="180"></canvas>
+            </div>
+          </div>
+
+          <!-- Selectores de Pintura y Neón Underglow -->
+          <div class="space-y-4 pt-4 border-t border-slate-800">
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 uppercase mb-2">Color de Carrocería</label>
+              <div class="flex items-center space-x-2">
+                <button data-color="#00f0ff" class="color-btn w-7 h-7 rounded-full bg-[#00f0ff] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#ff007f" class="color-btn w-7 h-7 rounded-full bg-[#ff007f] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#9d00ff" class="color-btn w-7 h-7 rounded-full bg-[#9d00ff] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#fcee0a" class="color-btn w-7 h-7 rounded-full bg-[#fcee0a] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#ff5500" class="color-btn w-7 h-7 rounded-full bg-[#ff5500] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#ffffff" class="color-btn w-7 h-7 rounded-full bg-[#ffffff] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#111111" class="color-btn w-7 h-7 rounded-full bg-[#111111] border-2 border-white/40 hover:scale-110 transition"></button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-mono text-slate-400 uppercase mb-2">Neón Underglow (Inferior)</label>
+              <div class="flex items-center space-x-2">
+                <button data-color="#00f0ff" class="underglow-btn w-7 h-7 rounded-full bg-[#00f0ff] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#ff007f" class="underglow-btn w-7 h-7 rounded-full bg-[#ff007f] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#9d00ff" class="underglow-btn w-7 h-7 rounded-full bg-[#9d00ff] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#00ff66" class="underglow-btn w-7 h-7 rounded-full bg-[#00ff66] border-2 border-white/40 hover:scale-110 transition"></button>
+                <button data-color="#ffaa00" class="underglow-btn w-7 h-7 rounded-full bg-[#ffaa00] border-2 border-white/40 hover:scale-110 transition"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetría y Mejoras Mecánicas -->
+        <div class="lg:col-span-5 glass-panel rounded-2xl p-6 border border-slate-800 space-y-6">
+          <div>
+            <h5 class="font-race font-bold text-sm text-slate-300 uppercase tracking-wider mb-3">Telemetría del Bólido</h5>
+            <div class="space-y-3 font-mono text-xs">
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-400">Velocidad Máxima:</span>
+                  <span id="stat-speed-val" class="text-brand-cyan font-bold">230 km/h</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                  <div id="stat-speed-bar" class="bg-brand-cyan h-full transition-all duration-300" style="width: 65%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-400">Aceleración (0-100):</span>
+                  <span id="stat-accel-val" class="text-emerald-400 font-bold">5.5s</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                  <div id="stat-accel-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 55%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-400">Manejo en Curvas:</span>
+                  <span id="stat-handling-val" class="text-brand-purple font-bold">8.0 / 10</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                  <div id="stat-handling-bar" class="bg-brand-purple h-full transition-all duration-300" style="width: 80%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span class="text-slate-400">Inyección de Nitro:</span>
+                  <span id="stat-nitro-val" class="text-brand-pink font-bold">+35% Boost</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                  <div id="stat-nitro-bar" class="bg-brand-pink h-full transition-all duration-300" style="width: 60%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Taller de Mejoras Mecánicas -->
+          <div>
+            <h5 class="font-race font-bold text-sm text-slate-300 uppercase tracking-wider mb-3">Taller de Mejoras (Nivel 1 a 5)</h5>
+            <div id="garage-upgrades-list" class="space-y-2">
+              <!-- Renderizado dinámico -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECCIÓN: VEHÍCULOS EN PROPIEDAD Y CONCESIONARIO -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-slate-800">
+        <div>
+          <h4 class="font-race font-bold text-lg text-white mb-3">TUS VEHÍCULOS EN PROPIEDAD</h4>
+          <div id="owned-cars-list" class="space-y-2">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-race font-bold text-lg text-white mb-3">CONCESIONARIO CLANDESTINO</h4>
+          <div id="dealership-container" class="space-y-3">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PANTALLA 5: CARRERA ARCADE (CANVAS FULL VIEWPORT) -->
+    <div id="view-race" class="w-full max-w-5xl mx-auto hidden flex flex-col items-center">
+      
+      <!-- Barra superior de Carrera -->
+      <div class="w-full flex items-center justify-between mb-3 px-2">
+        <div class="flex items-center space-x-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+          <h3 id="race-track-title" class="font-race font-black text-xl text-white tracking-wider">CIRCUITO CALLEJERO</h3>
+        </div>
+        <div id="hud-boss-distance" class="text-amber-400 font-mono text-xs font-bold">
+          SINCRONIZANDO TELEMETRÍA...
+        </div>
+      </div>
+
+      <!-- Marco de Carrera con Canvas -->
+      <div class="w-full relative rounded-2xl overflow-hidden border-2 border-brand-cyan/40 shadow-2xl shadow-brand-cyan/20 bg-black">
+        
+        <!-- Canvas del Juego (1024x640) -->
+        <canvas id="race-canvas" class="w-full h-auto block"></canvas>
+
+        <!-- TACÓMETRO & HUD EN PANTALLA -->
+        <div class="absolute bottom-4 left-4 p-3 bg-brand-dark/85 backdrop-blur rounded-xl border border-slate-800 pointer-events-none flex items-center space-x-4">
+          <div>
+            <div class="flex items-baseline space-x-1">
+              <span id="hud-speed" class="font-race font-black text-3xl text-brand-cyan">0</span>
+              <span class="font-mono text-xs text-slate-400">KM/H</span>
+            </div>
+            <span id="hud-gear" class="font-race font-bold text-xs text-brand-purple">G1</span>
+          </div>
+
+          <!-- Tanque de Nitro -->
+          <div class="w-28">
+            <div class="flex justify-between text-[10px] font-mono text-slate-400 mb-1">
+              <span>NITRO (ESPACIO)</span>
+            </div>
+            <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-700">
+              <div id="hud-nitro-bar" class="bg-gradient-to-r from-brand-cyan to-brand-pink h-full w-full transition-all duration-75"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso de la Pista (Top) -->
+        <div class="absolute top-4 left-4 right-4 pointer-events-none">
+          <div class="w-full bg-black/60 backdrop-blur rounded-full h-2.5 overflow-hidden border border-slate-800">
+            <div id="hud-progress" class="bg-gradient-to-r from-brand-cyan via-brand-purple to-brand-pink h-full w-0 transition-all duration-100"></div>
+          </div>
+        </div>
+
+        <!-- Radio del Rival (Mensajes de Jefes en tiempo real) -->
+        <div id="radio-box" class="absolute top-10 left-4 right-4 max-w-md mx-auto hidden bg-slate-950/90 border border-brand-pink/50 p-3 rounded-xl backdrop-blur shadow-xl transition-all">
+          <div id="radio-sender" class="text-[11px] font-mono font-bold text-brand-pink"></div>
+          <div id="radio-text" class="text-xs text-white italic mt-0.5"></div>
+        </div>
+
+        <!-- Overlay de Cuenta Regresiva (3... 2... 1... ¡GAS!) -->
+        <div id="race-countdown-overlay" class="absolute inset-0 bg-black/75 backdrop-blur flex items-center justify-center hidden">
+          <span id="countdown-text" class="font-race font-black text-8xl md:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-pink animate-bounce">
+            3
+          </span>
+        </div>
+
+      </div>
+
+      <!-- INSTRUCCIONES Y CONTROLES TÁCTILES EN PANTALLA -->
+      <div class="w-full mt-4 flex flex-col md:flex-row items-center justify-between text-xs font-mono text-slate-400 gap-4">
+        <div class="flex items-center space-x-4">
+          <span>🎮 <strong>TECLAS:</strong> W / Flecha Arriba (Acelerar) • S / Flecha Abajo (Freno) • A / D (Girar/Derrapar) • <strong>ESPACIO (NITRO)</strong></span>
+        </div>
+
+        <!-- Controles en pantalla para táctil / mobile -->
+        <div class="flex items-center space-x-2">
+          <button id="touch-left" class="px-3 py-2 bg-slate-800 active:bg-brand-cyan text-white active:text-black rounded-lg font-bold">◄ IZQ</button>
+          <button id="touch-right" class="px-3 py-2 bg-slate-800 active:bg-brand-cyan text-white active:text-black rounded-lg font-bold">DER ►</button>
+          <button id="touch-brake" class="px-3 py-2 bg-slate-800 active:bg-red-500 text-white rounded-lg font-bold">FRENO</button>
+          <button id="touch-gas" class="px-4 py-2 bg-brand-cyan active:bg-emerald-400 text-black rounded-lg font-bold">GAS ▲</button>
+          <button id="touch-nitro" class="px-4 py-2 bg-brand-pink text-white rounded-lg font-bold">NITRO 🔥</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PANTALLA 6: LEADERBOARD GLOBAL (RANKING) -->
+    <div id="view-leaderboard" class="w-full max-w-4xl mx-auto hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-race font-black text-2xl text-white">SALÓN DE LA FAMA // LEADERBOARD</h3>
+          <p class="text-xs font-mono text-slate-400">Tiempos récord y velocidades persistidas en la base de datos real SQLite.</p>
+        </div>
+        <button onclick="GameApp.switchView('view-dashboard')" class="px-4 py-2 bg-slate-800 text-slate-300 font-race font-bold text-xs rounded-xl border border-slate-700 transition">
+          VOLVER AL HUB
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-2xl border border-slate-800 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead class="bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono text-slate-400 uppercase">
+              <tr>
+                <th class="py-3 px-4">Rango</th>
+                <th class="py-3 px-4">Piloto</th>
+                <th class="py-3 px-4">Circuito</th>
+                <th class="py-3 px-4">Tiempo Récord</th>
+                <th class="py-3 px-4">Vel. Punta</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody">
+              <!-- Renderizado dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL DE FIN DE CARRERA (VICTORIA / DERROTA & PINK SLIPS) -->
+  <div id="race-finish-modal" class="fixed inset-0 bg-black/85 backdrop-blur z-50 flex items-center justify-center p-4 hidden">
+    <div class="glass-panel max-w-md w-full rounded-2xl p-6 border border-brand-cyan/50 text-center relative overflow-hidden shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-tr from-brand-cyan to-brand-pink flex items-center justify-center text-3xl shadow-lg">
+        🏁
+      </div>
+      <h3 id="finish-result-title" class="font-race font-black text-2xl text-white">¡FIN DE LA CARRERA!</h3>
+      <p id="finish-result-details" class="text-xs font-mono text-slate-300 mt-2">Tiempo: 45.2s • Vel. Punta: 280 km/h</p>
+
+      <div class="my-4 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
+        <span class="text-[10px] font-mono uppercase text-slate-400 block">Recompensas Obtenidas (SQLite)</span>
+        <span id="finish-result-rewards" class="font-race font-bold text-emerald-400 text-lg">+ $3,500 • + 150 REP</span>
+      </div>
+
+      <div id="finish-pink-slip" class="hidden mb-4 p-3 bg-brand-pink/20 border border-brand-pink/50 rounded-xl font-race font-bold text-xs text-brand-pink uppercase tracking-widest animate-pulse">
+        🏆 ¡PINK SLIP GANADO!
+      </div>
+
+      <button onclick="GameApp.closeFinishModal()" class="w-full py-3 px-6 rounded-xl font-race font-bold text-xs uppercase tracking-widest bg-gradient-to-r from-brand-cyan to-brand-purple text-black hover:opacity-90 shadow-lg shadow-brand-cyan/20 transition">
+        CONTINUAR AL HUB
+      </button>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-slate-900 bg-brand-dark py-4 text-center font-mono text-xs text-slate-500 mt-auto">
+    <p>NEON VELOCITY © 2026 • Need for Speed Blacklist Engine • CERO MOCKS (FastAPI + SQLite + Web Audio + Canvas)</p>
+  </footer>
+
+  <!-- Scripts del Sistema con versionamiento anti-cache -->
+  <script src="/static/js/audio.js?v=2.0"></script>
+  <script src="/static/js/race_engine.js?v=2.0"></script>
+  <script src="/static/js/auth.js?v=2.0"></script>
+  <script src="/static/js/game.js?v=2.0"></script>
+</body>
+</html>
